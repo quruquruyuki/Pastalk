@@ -577,7 +577,7 @@ function setNotifyUI(on, note) {
 async function refreshNotifyUI() {
   if (!pushSupported() || !isStandalone()) {
     $("notifyOn").disabled = true;
-    setNotifyUI(false, "ホーム画面に追加した日記アプリから開くと設定できます（Safariで開いているときは使えません）。");
+    setNotifyUI(false, "ホーム画面に追加したPastalkから開くと設定できます（Safariで開いているときは使えません）。");
     return;
   }
   try {
@@ -589,7 +589,7 @@ async function refreshNotifyUI() {
 }
 async function enableNotify() {
   const perm = await Notification.requestPermission();
-  if (perm !== "granted") throw new Error("通知が許可されませんでした。iPhoneの設定 → 通知 → 日記 から許可できます");
+  if (perm !== "granted") throw new Error("通知が許可されませんでした。iPhoneの設定 → 通知 → Pastalk から許可できます");
   const reg = swReg || await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
